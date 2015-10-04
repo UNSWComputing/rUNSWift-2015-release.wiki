@@ -2,11 +2,11 @@
 
 General notes:
  * If you are downgrading, you MUST use the factory reset method (the link below). You can use the factory reset method either way, it'll just be slower than the alternative.
- * rUNSWift is using the 1.14.5 opn.
+ * rUNSWift is using the 2.1.3.3 opn.
 
 Go here to flash using the factory reset method:
 
-https://community.aldebaran-robotics.com/doc/1-14/software/naoflasher/rescue_nao_v4.html
+http://doc.aldebaran.com/2-1/software/naoflasher/naoflasher.html
 
 You will need a usb with the image flashed.
  * To setup a usb, you will need to download the **opn** and also **naoflasher** from Aldebaran's website.

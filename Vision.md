@@ -12,6 +12,7 @@
  * [Surf Goal Classification] (#wiki-surf-goal-classification)
  * [Ball Detection] (#wiki-ball-detection)
  * [Field Feature Detection] (#wiki-field-feature-detection)
+ * [Foot Detection and Avoidance] (#wiki-foot-detection-and-avoidance)
 
 ## Infrastructure
 
@@ -40,14 +41,16 @@ More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014Champio
 
 
 ### Goal Detection
-Goal Detection is run on the primary bottom camera fovea first, then on the primary top camera fovea.
-It uses the colour histograms to approximate the area where each goal post might be. The first step is to examine each column and look for local maxima of yellow pixels. From this, candidate regions are formed for areas which could indicate the presence of a goal post. The horizontal histograms are then scanned for yellow to determine the approximate horizontal bounds of each candidate region. This results in a set of candidate regions purely based on the colour histograms.
+Due to the rule change for 2015 Goal Detection has been updated to deal with White Goalposts, the goal detection algorithm makes use of only the top camera and performs a scan along the field edge from left to right as provided by Field Edge Detection, any white pixels along a set radius around the field edge mark the possibility of a goalpost intersecting the field edge and are stored as candidate left vertical edge of a goalpost. Each potential starting region is expanded downwards and towards the right to generate a bounded region that corresponds to a potential base of a goalpost(region that is under the field edge). 
 
-The next step is to examine the quality of each candidate region and determine which actually contain goal posts or not. This involves a series of checks including:
+Using the width of the goalpost base a top edge is then estimated through knowing the ratio between the width and height of a post. Once a full goalpost candidate region is created, quality checks are performed to remove false positives involving the following criteria:
 
-* A strong edge in the centre and base of the post
-* The % of colour in the segment (vertically)
-* The bottom of the post should be below the field edge
+* Strong edge along base of goalpost, strong edge along the left and right edge of goalpost
+* % of white within the candidate region
+* Ratio of goalpost above and below field edge
+* Amount of field below the candidate region
+
+In many cases the back support goal posts are also generated as candidate regions, these are culled out by checking the height difference between the larger(forward) and smaller(support) goalposts and the horizontal distance between them, if there is too large a difference in both these parameters the smaller goalpost is culled from the candidate region.
 
 The next step is to tune the bounding box and calculate a distance measurement to the goalpost. To calculate the distance to the goal we have 2 measurements, one using the kinematics-based distance to the pixel at the base of the post and one using the width of the post. The kinematics distance is generally more reliable than the width, however is very heavily influenced by the rock of the robot as it walks. Thus the kinematics distance measurements lose their accuracy significantly while walking. During this process, higher resolution foveas are used to more accurately detect the base and width of the post. Data from these measurements is used to fine tune the bounding box around the goal with more accurate measurements.
 
@@ -64,7 +67,7 @@ The next step is to attempt to find the jersey and identify which team the robot
 
 More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014ChampionTeamPaperReports/20140831-Jaiden.Ashmore-RobotDetectionReport.pdf).
 
-### Surf Landmark Extraction
+### Surf Landmark Extraction -- Removed in 2015 
 Local image features are extracted from the horizon line in the top camera (determined using the robots kinematic chain). The horizon is used so the features remain in view as the robot moves on a flat plane (processing the whole image would be too slow). Therefore pixels grey values on the horizon line are subsampled and averaged over a 30 pixel vertical band, before being processed with a 1D version of the SURF algorithm. For each feature found the algorithm outputs the location and a 6 dimension feature descriptor. Features are fairly robust to minor variation in viewing angle, lighting etc. As well as the descriptor, features also have a scale and can be categorised as maxima or minima features. More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014ChampionTeamPaperReports/20120000-AndersonHengst-VisualCompass-RobocupSymposium2013.pdf).
 
 ### Visual Odometry
@@ -76,7 +79,7 @@ There are a couple of other refinements and checks, for example, discarding feat
 
 More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014ChampionTeamPaperReports/20120000-AndersonHengst-VisualCompass-RobocupSymposium2013.pdf).
 
-### Surf Goal Classification
+### Surf Goal Classification -- Removed in 2015 
 This module is designed to disambiguate one end of the field from the other. At the start of each half, each robot collects up to 80 images of the goal ends during the walk on behaviour. During the game, if the robot is facing a goal and a goal post is detected, this database is queried to find the closest matching database images. If the matches are good and form a consensus view on which goal can be seen, the module can confirm that the robot's belief about the goal it is facing is correct, or otherwise reinitialise localisation (if the required confidence level is met).
 
 The goal feature database works by using the 'bag of visual words' representation for each image. This requires a visual vocabulary in order to vector quantise the original SURF features. This vocab was learned offline by clustering, using typical features detected in the rUNSWift lab. The ranking of matching images is done using tf-idf, like in text retrieval. This approach is used because the naive NN matching used in Visual Odometry is much too slow.
@@ -114,3 +117,10 @@ Fitting lines and circles involves using a RANSAC based approach. Each RANSAC cy
 Matching higher order shapes involves combining primitive lines and circles into more complicated and identifiable features, including corners, t-intersections and parallel lines. The key metrics to match shapes are the angles of lines relative to each other and the distance between each line's endpoints and the endpoints of neighbouring lines.
 
 More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014ChampionTeamPaperReports/20110824-Sean.Harris-RansacVision.pdf).
+
+### Foot Detection and Avoidance
+Foot Detection is used on the robot to detect opponents robots feet and avoid them when attempting to maneuver around a robot, thus reducing the total number of fall during the game. Foot detection and avoidance mostly occurs in a ball steal action. Foot detection works by scanning the bottom camera for edges and generating a set of points that occur at the edges. Given this set a series of algorithms are used to create a set of bounding boxes around a robots feet. 
+
+Initially straight edges are removed to avoid detecting lines as feet, following this points near a tall section of white in the image are kept and the rest are removed. This is done as supposedly a foot would be under a robot. Then only the lowest point at each x coordinate is kept as the feet should be at the bottom of the image. Given these final clusters of points around the robot's foot, the sets of points are averaged to a single point through bucketing. At each bucket a region is grown using a bfs through the non-green and non ball coloured pixels in the image. These regions are restricted in height and width, the regions are not able to grow into each-other as a 2D array of traversed points is kept globally.
+
+When the region has finished growing its, max and min x, y points are used to define the bounding boxes for the feet. These bounding boxes are retrieved from the blackboard in the walk generator. A set of equations is used to determine if a given set of forward left and turn parameters will cause the robot to intersect with a bounding box. If this occurs the parameters are scaled until the do not fall within a box. These updated parameters are then used by the walk.

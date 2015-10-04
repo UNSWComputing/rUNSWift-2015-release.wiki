@@ -1,4 +1,4 @@
-The infrastructure is for our code base is based on the 2010 rUNSWift code release. Details can be found [here] (https://github.com/UNSWComputing/rUNSWift-2010-release). One major new piece since then is the Python-C++ Bridge for running our infrastructure. That is described below.
+The runswift infrastructure is fairly large, so this page lists some key aspects and summaries. The best way to understand these in detail is to read the reference papers and relevant code.
 
 ## Python Infrastructure
 We use python as a high level language for writing behaviour code. The reasons for this are discussed in depth at: [Carl Chatfield Robocup Report 2012 - Chapter 3](http://cgi.cse.unsw.edu.au/~robocup/2012site/reports/CarlChatfieldRoboCupReport2012.pdf)

@@ -3,7 +3,8 @@
 * Run offnao in terminal (./\<build directory\>/utils/offnao/offnao)
    * First type make, if no ./offnao
 * File > Connect to Nao (type name.local, e.g. yoshi.local)
-* Hit the record button
+* Press Enter to connect
+* Hit the record button, View the Logs tab, etc
 
 #### Obtaining raw images
 * By default Offnao shows saliency/colour classified images, you can show the raw images by checking the box 'Raw Image' at the top bar
@@ -24,3 +25,11 @@ sudo apt-get install libbz2:i386 libfreetype6:i386 libglib2.0-0:i386 libsm6:i386
 ```
 
 **Note:** This is not the proper fix.  The RPATH in offnao.bin should get these libraries from the CTC, but the [Qt] libraries [from Jayen's magic sauce] don't use an executable's RPATH.  Jayen (or someone) needs to rewrite the RPATH in the libraries/executables in the magic sauce.
+
+### ERROR CODE: resolve: Host not found (authoritative)
+
+Make sure you updated the ipMap hack:
+
+    //set up map
+    ipMap.insert(pair<string, int>("robot1", 10));
+  
