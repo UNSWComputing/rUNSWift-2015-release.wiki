@@ -1,11 +1,10 @@
-## Robot Setup
-Initial robot setup instructions can be found [here] (Robot Setup).
-
 ## Setting up your OS
 
-The OS that currently works without any problems or further changes is **Ubuntu 12.04 32-bit** (the long-term release one). Use anything else at your own risk!
+The OS that currently works without any problems or further changes is **Ubuntu 14.04 LTS 64-bit** (the long-term release one). Use anything else at your own risk!
 
 You can run the OS natively on its own partition, or in a VM, although initial setup of networking on the VM will be a bit fiddly. On Windows, good VM's are VMWare Workstation (which CSE students get for free) and VirtualBox.
+
+NOTE: If you need to Flash the robot (i.e. its a new one) its recommended to start the [[Flashing]] process before you start the build process as it can take some time.
 
 ## Setting up a github account
  * Create yourself a github account: https://github.com/signup/free
@@ -22,11 +21,15 @@ You can run the OS natively on its own partition, or in a VM, although initial s
 
 Before you begin you need to have a few dependencies installed namely: cmake and developer versions of zlib & glib. Try:
 
-    apt-get install cmake zlib1g-dev libglib2.0-dev
+    # Should have CMake 2.8.12.2, earlier versions tend to have other issues
+    sudo apt-get install cmake zlib1g-dev libglib2.0-dev
+
+    # Extra libraries for 64 bit. Might be able to skip these on a 32-bit machine
+    sudo apt-get install libc6-i386 lib32z1-dev libstdc++6:i386 libbz2-1.0:i386 libfreetype6:i386 libglib2.0-0:i386 libsm6:i386 libxrandr2:i386 libfontconfig1:i386
 
 Get our repository and run the build script by copy and pasting the following:
 
-    git clone git@github.com:UNSWComputing/rUNSWift2014CodeRelease.git runswift
+    git clone git@github.com:UNSWComputing/rUNSWift.git runswift
     cd runswift
     bin/build_setup.sh
 
@@ -38,18 +41,6 @@ This will:
 
 This can take a long time, maybe half an hour, so now is a good time to go do something else.
 
-Note: On a 64 bit machine you will need to install the 32 bit versions of a whole bunch of libraries. In arch you will need to enable multilib in /etc/pacmac.conf.
-
-    # For example on Debian
-    dpkg --add-architecture i386
-    apt-get update
-    apt-get install libc6:i386 zlib1g:i386 libstdc++6:i386 libbz2-1.0:i386 libfreetype6:i386 libglib2.0-0:i386 libsm6:i386 libxrandr2:i386 libfontconfig1:i386
-
-    # On Ubuntu
-    sudo apt-get install libc6-i386 lib32z1-dev libstdc++6:i386 libbz2-1.0:i386 libfreetype6:i386 libglib2.0-0:i386 libsm6:i386 libxrandr2:i386 libfontconfig1:i386
-
-I have found that if the script fails once e.g. with the message: Unknown CMake command "qi_persistent_append_uniq". You can possibly rerun the script and for some reason it works the second time. 
-
 
 ## Setting up an Eclipse IDE Project
 You can edit the code from Eclipse CDT. The benefit is it is easier to navigate around the code and you get pre-compiled error warnings as you write the code. The steps are:
@@ -58,17 +49,25 @@ You can edit the code from Eclipse CDT. The benefit is it is easier to navigate 
  * Choose File - Import - C/C++ Existing Code as Makefile Project - Select Linux GCC as Toolchain - Choose the runswift code project path
  * Done!
 
+## Setting up your networking
+
+You are going to need two things:
+ 1. Access to the internet (choices are uniwide or CSE quota)
+ 1. Access to the rUNSWift network (you can do this both wirelessly and wired in the lab, the router is the one sitting on the shelf between where Richard and Jack sit)
+
+Typically, what people do is have rUNSWift on a wired connection and have uniwide on their wireless connection. If you do this, you will need to do some configuration so that your computer doesn't try to access internet through your wired rUNSWift connection. You will also need to do some extra stuff if you're running on a VM. You can figure out how to do both of these things in [[Troubleshooting]], or feel free to ask one of the team members.
+
 ## Syncing with the robot
 
-The basic command is:
+Make sure the robot you are syncing with has been set up - check [[Robots]]. If you are syncing with Tank:
 
-    nao_sync <args> <robotname>
+    nao_sync <args> tank
 
 or
 
-    nao_sync <args> -b build-relwithdebinfo <robotname>
+    nao_sync <args> -b build-relwithdebinfo tank
 
-The first is for normal execution, the second is if you want debugging symbols (it will sync from the build-relwithdebinfo directory instead, so make sure you run 'make' there instead of in your build-release directory). You should learn more about the other nao_sync flags with `nao_sync --help`. Typically, you will run `nao_sync -r apollo` to sync runswift to the robot named "apollo".
+The first is for normal execution, the second is if you want debugging symbols (it will sync from the build-relwithdebinfo directory instead, so make sure you run 'make' there instead of in your build-release directory). You should learn more about the other nao_sync flags with `nao_sync --help`. Typically, you will run `nao_sync -r tank` to sync runswift.
 
 ## Running the code
 
@@ -87,6 +86,15 @@ So basically, from now on your build process will be something like:
  1. cd build-release; make;
  1. nao_sync -r tank
  1. Launch the robot through button presses
+ 1. (Depending on what you're doing) Connect to the robot via [[Offnao]] and track its progress
+
+## Other Options
+
+Flags for cmake:
+- -DUSING_SMALL_FIELD=1 will revert the code to work on the 2012 (small) field
+- -DUSING_SMALL_FIELD=0 will make the code work with the 2013 (large) field
+
+Omitting the flag will use whatever the previous value was, which will be for the 2013 field if you haven't set it to the small field previously.
 
 ## Changing to Debug Build (or changing build type generally)
 
