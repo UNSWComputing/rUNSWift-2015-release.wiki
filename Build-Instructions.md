@@ -58,7 +58,7 @@ You are going to need two things:
  1. Access to the internet (choices are uniwide or CSE quota)
  1. Access to the rUNSWift network (you can do this both wirelessly and wired in the lab, the router is the one sitting on the shelf between where Richard and Jack sit)
 
-Typically, what people do is have rUNSWift on a wired connection and have uniwide on their wireless connection. If you do this, you will need to do some configuration so that your computer doesn't try to access internet through your wired rUNSWift connection. You will also need to do some extra stuff if you're running on a VM. You can figure out how to do both of these things in [[Troubleshooting]], or feel free to ask one of the team members.
+Typically, what people do is have rUNSWift on a wired connection and have uniwide on their wireless connection. If you do this, you will need to do some configuration so that your computer doesn't try to access internet through your wired rUNSWift connection.
 
 ## Syncing with the robot
 
