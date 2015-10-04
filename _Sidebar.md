@@ -1,4 +1,4 @@
-[[Welcome to the rUNSWift 2015 Code release!]]
+[[ Home ]]
 
 [[ Build-Instructions ]]
 
