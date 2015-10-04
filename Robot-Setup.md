@@ -17,6 +17,6 @@ Pick a name for the robot. This will be ```<NAME>``` for the rest of this guide.
 
 # Sync the robot
 
-The currently supported OS is 1.14.5. If your robot isn't running this OS version, [flash the robot](Flashing).
+Nao v2.1.3.3 is the OS the code is currently tested with. If your robot isn't running this OS version, [flash the robot](Flashing).
 
 If the robot is on the right version just perform the [sync of our code to it](Flashing#initial-code-setup).
