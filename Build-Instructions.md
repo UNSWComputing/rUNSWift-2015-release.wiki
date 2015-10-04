@@ -55,7 +55,7 @@ You can edit the code from Eclipse CDT. The benefit is it is easier to navigate 
 
 ## Syncing with the robot
 
-Make sure the robot you are syncing with has been set up - check [[Robots]]. If you are syncing with Tank:
+Make sure the robot you are syncing with has been set up - check [[Robot Statuses]]. If you are syncing with Tank:
 
     nao_sync <args> tank
 
