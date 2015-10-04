@@ -1,3 +1,6 @@
+## Robot Setup
+Initial robot setup instructions can be found [here] (Robot Setup).
+
 ## Setting up your OS
 
 The OS that currently works without any problems or further changes is **Ubuntu 14.04 LTS 64-bit** (the long-term release one). Use anything else at your own risk!
