@@ -7,9 +7,6 @@
  * [Field Edge Detection] (#wiki-field-edge-detection)
  * [Goal Detection] (#wiki-goal-detection)
  * [Robot Detection] (#wiki-robot-detection)
- * [Surf Landmark Extraction] (#wiki-surf-landmark-extraction)
- * [Visual Odometry] (#wiki-visual-odometry)
- * [Surf Goal Classification] (#wiki-surf-goal-classification)
  * [Ball Detection] (#wiki-ball-detection)
  * [Field Feature Detection] (#wiki-field-feature-detection)
  * [Foot Detection and Avoidance] (#wiki-foot-detection-and-avoidance)
@@ -66,29 +63,6 @@ Each candidate region is examined more closely to determine where the top and th
 The next step is to attempt to find the jersey and identify which team the robot is from. If the team cannot be identified, the robot can still be detected, but is labelled as unknown team. Finally the robot arms and legs are merged into the primary robot region, since they often form independent regions either side of the main robot.
 
 More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014ChampionTeamPaperReports/20140831-Jaiden.Ashmore-RobotDetectionReport.pdf).
-
-### Surf Landmark Extraction -- Removed in 2015 
-Local image features are extracted from the horizon line in the top camera (determined using the robots kinematic chain). The horizon is used so the features remain in view as the robot moves on a flat plane (processing the whole image would be too slow). Therefore pixels grey values on the horizon line are subsampled and averaged over a 30 pixel vertical band, before being processed with a 1D version of the SURF algorithm. For each feature found the algorithm outputs the location and a 6 dimension feature descriptor. Features are fairly robust to minor variation in viewing angle, lighting etc. As well as the descriptor, features also have a scale and can be categorised as maxima or minima features. More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014ChampionTeamPaperReports/20120000-AndersonHengst-VisualCompass-RobocupSymposium2013.pdf).
-
-### Visual Odometry
-The VO module estimates changes to the robot's heading, assuming it is moving on a planar surface. It doesn't estimate translation, however in RoboCup uncommanded heading-changes (e.g. getting caught and turned) are a much larger source of navigation error than translation errors. Basically the VO module works by matching SURF feature descriptors to their nearest neighbour in adjacent camera frames. The robot's approximate heading change is then estimated from the median feature displacement. 
-
-Over time the VO heading is compared to the expected heading change from the walk engine. If the walk engine is deemed to be 'wrong', the VO module corrects the position update that is given to the localisation module. 'Slipping' behaviours can also be triggered, e.g. the robot let's it's arm's go limp so it can brush past an obstacle more easily. 
-
-There are a couple of other refinements and checks, for example, discarding features on other robots. Also, the module actually keeps track of SURF landmarks from the last 4 camera frames and looking for the 'best' matching path through the 4 frames - this reduces the chance of a single bad or blurred camera frame introducing a heading error. Note that the system was shown to work well in 2013, however there might be a parameter or other bug in the current code.
-
-More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014ChampionTeamPaperReports/20120000-AndersonHengst-VisualCompass-RobocupSymposium2013.pdf).
-
-### Surf Goal Classification -- Removed in 2015 
-This module is designed to disambiguate one end of the field from the other. At the start of each half, each robot collects up to 80 images of the goal ends during the walk on behaviour. During the game, if the robot is facing a goal and a goal post is detected, this database is queried to find the closest matching database images. If the matches are good and form a consensus view on which goal can be seen, the module can confirm that the robot's belief about the goal it is facing is correct, or otherwise reinitialise localisation (if the required confidence level is met).
-
-The goal feature database works by using the 'bag of visual words' representation for each image. This requires a visual vocabulary in order to vector quantise the original SURF features. This vocab was learned offline by clustering, using typical features detected in the rUNSWift lab. The ranking of matching images is done using tf-idf, like in text retrieval. This approach is used because the naive NN matching used in Visual Odometry is much too slow.
-
-This module works ok, and has triggered localisation recovers in matches, but in many cases the landmarks (usually people) behind the goals change too much during the course of the game for the system to reach high confidence levels. A dynamic method of updating the database (e.g. SLAM approach) is probably needed.
-
-![](https://raw.githubusercontent.com/peteanderson80/Thesis/master/figures/flowchart.png)
-
-More details can be found [here](http://cgi.cse.unsw.edu.au/~robocup/2014ChampionTeamPaperReports/20111113-AndersonYusmanthia-NaturalLandmarks.pdf).
 
 ### Ball Detection
 Ball Detection runs in the primary bottom camera fovea first, and if it does not detect a ball there, is run on the primary top camera fovea. If the ball cannot be detected without prior knowledge, we then attempt to search areas we expect the ball to be in using outside information, such as team mate ball locations or previous ball locations.
