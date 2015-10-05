@@ -8,7 +8,7 @@ October 2015
 
 ## Table of Contents:
 
-[[ Build Instructions ]]
+[[ Getting Started ]]
 
 [[ rUNSWift Infrastructure ]]
 
