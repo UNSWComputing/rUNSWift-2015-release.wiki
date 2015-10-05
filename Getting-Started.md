@@ -83,10 +83,3 @@ So basically, from now on your build process will be something like:
  1. nao_sync -r tank
  1. Launch the robot through button presses
  1. (Depending on what you're doing) Connect to the robot via [[Offnao]] and track its progress
-
-## Changing to Debug Build (or changing build type generally)
-
-If you want a build type other than the defaults (like a full debug build), you can change the build type using the below command. Changing "Debug" to "Release" will create a release build, etc.  Note that if you have used the 2014 version of build_setup.sh, you already have a RelWithDebInfo build directory (will have some debug info, but line numbers may not match up exactly).
-
-cmake .. -DCMAKE_TOOLCHAIN_FILE="$RUNSWIFT_CHECKOUT_DIR"/toolchain-1.14.cmake -DCMAKE_BUILD_TYPE=Debug
-make
