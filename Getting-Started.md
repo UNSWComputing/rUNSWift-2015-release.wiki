@@ -30,9 +30,11 @@ Before you begin you need to have a few dependencies installed namely: cmake and
 
 Get our repository and run the build script by copy and pasting the following:
 
-    git clone git@github.com:UNSWComputing/rUNSWift.git runswift
-    cd runswift
+    git clone git@github.com:UNSWComputing/rUNSWift.git rUNSWift
+    cd rUNSWift
     bin/build_setup.sh
+
+**NOTE: You will probably need a CSE login, or some other way to get the the `LINUX_CTC_ZIP` file originally from Aldebaran into your rUNSWift/ctc directory.**
 
 This will:
  * Set up your .bashrc with some robocup environment variables.
