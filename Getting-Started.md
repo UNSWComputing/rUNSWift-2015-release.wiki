@@ -7,8 +7,6 @@ The OS that currently works without any problems or further changes is **Ubuntu 
 
 You can run the OS natively on its own partition, or in a VM, although initial setup of networking on the VM will be a bit fiddly. On Windows, good VM's are VMWare Workstation (which CSE students get for free) and VirtualBox.
 
-NOTE: If you need to Flash the robot (i.e. its a new one) its recommended to start the [[Flashing]] process before you start the build process as it can take some time.
-
 ## Setting up a github account
  * Create yourself a github account: https://github.com/signup/free
  * Install your ssh public key into your github account at https://github.com/account/ssh.
@@ -83,14 +81,6 @@ So basically, from now on your build process will be something like:
  1. nao_sync -r tank
  1. Launch the robot through button presses
  1. (Depending on what you're doing) Connect to the robot via [[Offnao]] and track its progress
-
-## Other Options
-
-Flags for cmake:
-- -DUSING_SMALL_FIELD=1 will revert the code to work on the 2012 (small) field
-- -DUSING_SMALL_FIELD=0 will make the code work with the 2013 (large) field
-
-Omitting the flag will use whatever the previous value was, which will be for the 2013 field if you haven't set it to the small field previously.
 
 ## Changing to Debug Build (or changing build type generally)
 

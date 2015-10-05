@@ -1,6 +1,6 @@
 [[ Home ]]
 
-[[ Build-Instructions ]]
+[[ Getting Started ]]
 
 [[ rUNSWift Infrastructure ]]
 
