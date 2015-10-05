@@ -28,7 +28,7 @@ e.g. It has [self-terminating code](../blob/master/image/home/nao/data/behaviour
 
 Whistle detection analysis was performed with the help of the [Audacity](http://audacityteam.org/) Spectrogram visualisation - basically humans are good at looking for patterns. This was used to develop the algorithms and tune the parameters.
 
-![Audacity - Whistle Analysis](http://image.slidesharecdn.com/robocuprecaphefei2015-150827132438-lva1-app68../unsw-australia-robocup-recap-hefei-2015-2-638.jpg?cb=1440682246)
+![Audacity - Whistle Analysis](http://image.slidesharecdn.com/robocuprecaphefei2015-150827132438-lva1-app6891/95/unsw-australia-robocup-recap-hefei-2015-2-638.jpg?cb=1440682246)
 
 ## Algorithm - Adaptive Background Growth, Spectral & Temporal Filtering
 
