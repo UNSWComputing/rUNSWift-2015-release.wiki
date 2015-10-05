@@ -1,5 +1,5 @@
 ## Robot Setup
-Initial robot setup instructions can be found [here] (Robot Setup).
+Initial robot setup instructions can be found in [[ Robot Setup ]].
 
 ## Setting up your OS
 
