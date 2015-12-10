@@ -3,7 +3,7 @@ Initial robot setup instructions can be found in [[ Robot Setup ]].
 
 ## Setting up your OS
 
-The OS that currently works without any problems or further changes is **Ubuntu 14.04 LTS 64-bit** (the long-term release one). Use anything else at your own risk!
+The OS that currently works without any problems or further changes is **Ubuntu 14.04.1 LTS 64-bit** (the long-term release one). Use anything else at your own risk!
 
 You can run the OS natively on its own partition, or in a VM, although initial setup of networking on the VM will be a bit fiddly. On Windows, good VM's are VMWare Workstation (which CSE students get for free) and VirtualBox.
 
@@ -25,7 +25,7 @@ Before you begin you need to have a few dependencies installed namely: cmake and
     # Should have CMake 2.8.12.2, earlier versions tend to have other issues
     sudo apt-get install cmake zlib1g-dev libglib2.0-dev
 
-    # Extra libraries for 64 bit. Might be able to skip these on a 32-bit machine
+    # Extra libraries for 64 bit.
     sudo apt-get install libc6-i386 lib32z1-dev libstdc++6:i386 libbz2-1.0:i386 libfreetype6:i386 libglib2.0-0:i386 libsm6:i386 libxrandr2:i386 libfontconfig1:i386
 
 Get our repository and run the build script by copy and pasting the following:
