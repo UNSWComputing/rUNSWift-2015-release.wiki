@@ -1,11 +1,11 @@
-## Robot Setup
-Initial robot setup instructions can be found in [[ Robot Setup ]].
-
 ## Setting up your OS
 
-The OS that currently works without any problems or further changes is **Ubuntu 14.04.1 LTS 64-bit** (the long-term release one). Use anything else at your own risk!
+The OS that currently works without any problems or further changes is **[Ubuntu 14.04.1 LTS 64-bit](http://old-releases.ubuntu.com/releases/trusty/ubuntu-14.04.1-desktop-amd64.iso)** (the long-term release one). Use anything else at your own risk!
 
-You can run the OS natively on its own partition, or in a VM, although initial setup of networking on the VM will be a bit fiddly. On Windows, good VM's are VMWare Workstation (which CSE students get for free) and VirtualBox.
+Note: 14.04.02 works, 14.04.03 makes offnao segfault, and 14.04.04 has this issue. 
+
+You can run the OS natively on its own partition, or in a VM, it is recommended to have at least a 30Gb partition.
+On Windows, good VM's are VMWare (which CSE students get for [free](http://taggi.cse.unsw.edu.au/FAQ/VMware_Academic_Program/)) and VirtualBox.
 
 ## Setting up a github account
  * Create yourself a github account: https://github.com/signup/free
@@ -47,13 +47,20 @@ This can take a long time, maybe half an hour, so now is a good time to go do so
 
 ## Setting up an Eclipse IDE Project
 You can edit the code from Eclipse CDT. The benefit is it is easier to navigate around the code and you get pre-compiled error warnings as you write the code. The steps are:
- * Download and install Eclipse CDT (http://www.eclipse.org/downloads/ choose the Eclipse for C/C++ Developers).
+ * Download and install Eclipse CDT [here](http://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/kepler/SR2/eclipse-cpp-kepler-SR2-linux-gtk-x86_64.tar.gz).
  * Run eclipse CDT.
  * Choose File - Import - C/C++ Existing Code as Makefile Project - Select Linux GCC as Toolchain - Choose the runswift code project path
  * Done!
 
+## Final Steps
+
+If you have followed the above steps without any issues then go you should be able to run offnao:
+
+    ~/runswift/build-release/utils/offnao/offnao
 
 ## Syncing with the robot
+
+You may find [[Networking and Passwords]] useful here.
 
 Make sure the robot you are syncing with has been set up - check [[Robot Statuses]]. If you are syncing with Tank:
 
@@ -63,13 +70,13 @@ or
 
     nao_sync <args> -b build-relwithdebinfo tank
 
-The first is for normal execution, the second is if you want debugging symbols (it will sync from the build-relwithdebinfo directory instead, so make sure you run 'make' there instead of in your build-release directory). You should learn more about the other nao_sync flags with `nao_sync --help`. Typically, you will run `nao_sync -r tank` to sync runswift.
+The first is for normal execution, the second is if you want debugging symbols (it will sync from the build-relwithdebinfo directory instead, so make sure you run 'make' there instead of in your build-release directory). You should learn more about the other nao_sync flags with `nao_sync --help`. Typically, you will run `nao_sync -rad tank` to sync runswift and remove old files.
 
 ## Running the code
 
 You can either:
 * ssh into the robot with `ssh nao@tank.local` and run the 'runswift' command, or
-* Load runswift by triple tapping the robot's chest
+* Load runswift by triple tapping the robot's chest or sliding your finger across the touch panels on it's head from front(eyes) to back(fan)
 
 Either way, after doing this you will need to double tap the chest to make it stiffen its body, and then toggle to penalized/playing modes with single taps of the chest.
 
@@ -80,6 +87,6 @@ There is more information on the button press interface and indicator lights at 
 So basically, from now on your build process will be something like:
  1. \<Make changes to code\>
  1. cd build-release; make;
- 1. nao_sync -r tank
+ 1. nao_sync -rad tank
  1. Launch the robot through button presses
  1. (Depending on what you're doing) Connect to the robot via [[Offnao]] and track its progress
